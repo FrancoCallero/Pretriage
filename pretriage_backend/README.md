@@ -4,12 +4,6 @@ Servicio central de Pretriage. Expone la API que consumen la aplicación web y l
 
 Forma parte del repositorio [Pretriage](../README.md).
 
-## Demo
-
-> Video demostrativo: **[INSERTAR ENLACE DE YOUTUBE]**
-
-El despliegue público de demostración fue dado de baja por razones económicas. El video muestra un recorrido por la API y Swagger UI utilizando datos sintéticos. Para probar el servicio localmente, ver [Puesta en marcha](#puesta-en-marcha).
-
 ## Funcionalidades principales
 
 ### Autenticación, cuentas y personal
@@ -178,7 +172,7 @@ python scripts/test_backend_isolated.py
 
 Las pruebas de integración requieren Docker Desktop. El script crea y elimina su propia base de datos, por lo que no debe ejecutarse la suite contra la base de la aplicación.
 
-El workflow [Backend CI](.github/workflows/ci.yml) se ejecuta en pull requests y pushes a `desarrollo`, `main` y `produccion`. Levanta un PostgreSQL 18 aislado, ejecuta `./mvnw clean verify` y corre las pruebas offline de los scripts de datos y despliegue.
+Las verificaciones se ejecutan localmente. La compilación y la suite aislada requieren Java 21 y Docker Desktop; esta última también requiere Python 3.
 
 ## Documentación técnica
 

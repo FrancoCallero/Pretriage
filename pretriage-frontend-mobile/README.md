@@ -4,13 +4,11 @@ Aplicación móvil del paciente de Pretriage. Permite registrarse, informar sín
 
 Está desarrollada con Kotlin Multiplatform y Compose Multiplatform para Android e iOS. Forma parte del repositorio [Pretriage](../README.md).
 
-## Demo
+## APK para Android
 
-> Video demostrativo: **[INSERTAR ENLACE DE YOUTUBE]**
+[Descargar la aplicación Pretriage para Android (Google Drive)](https://drive.google.com/file/d/11XaANbcjqbgvu4sC6TbXOc0lhgaKBRLy/view?usp=sharing)
 
-> APK para Android: **[INSERTAR ENLACE DE GOOGLE DRIVE]**
-
-El despliegue público de demostración fue dado de baja por razones económicas. El video muestra el recorrido completo de la aplicación con datos sintéticos y el APK permite instalarla en un dispositivo Android para probarla contra un backend disponible. Para compilarla desde el código, ver [Puesta en marcha](#puesta-en-marcha).
+El enlace corresponde a una compilación de la aplicación para Android. Para ver el recorrido completo del sistema, consultá la [demo general del proyecto](../README.md#demo). Para compilar la aplicación desde el código, ver [Puesta en marcha](#puesta-en-marcha).
 
 ## Funcionalidades principales
 

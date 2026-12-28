@@ -4,12 +4,6 @@ Aplicación web para el personal hospitalario de Pretriage. Reúne en un mismo p
 
 Forma parte del repositorio [Pretriage](../README.md).
 
-## Demo
-
-> Video demostrativo: **[INSERTAR ENLACE DE YOUTUBE]**
-
-El despliegue público de demostración fue dado de baja por razones económicas. El video recorre los flujos de recepción, médico y administración con datos sintéticos. Para ejecutar la aplicación localmente, ver [Puesta en marcha](#puesta-en-marcha).
-
 ## Funcionalidades principales
 
 ### Acceso y sesión
@@ -132,7 +126,7 @@ La aplicación queda disponible en `http://localhost:3000`.
 
 ## Pruebas y verificación
 
-Antes de integrar cambios se ejecuta la misma secuencia que valida la integración continua:
+Antes de integrar cambios se recomienda ejecutar:
 
 ```bash
 npm run test:contracts
@@ -141,7 +135,7 @@ npm run lint
 npm run build
 ```
 
-El workflow [Frontend CI](.github/workflows/ci.yml) corre en pull requests y pushes a `desarrollo` y `main`, instala las dependencias con `npm ci` y ejecuta esas cuatro verificaciones.
+Las verificaciones se ejecutan localmente; el repositorio no incluye un workflow de integración continua.
 
 ## Documentación técnica
 

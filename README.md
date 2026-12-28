@@ -4,6 +4,12 @@
 
 Pretriage es un sistema para ordenar el primer contacto de un paciente con la guardia hospitalaria. El paciente puede informar sus síntomas antes de llegar, obtener una preclasificación, consultar los tiempos estimados de atención y elegir el centro de salud que le resulte más conveniente. Al mismo tiempo, recepcionistas, médicos y administradores hospitalarios trabajan sobre un flujo compartido de admisión, cola y atención.
 
+## Demo
+
+[Ver video demostrativo general de Pretriage (Google Drive)](https://drive.google.com/file/d/1lhx3QORKnprJPJEjy5ToQq5hvuBPRfM8/view?usp=sharing)
+
+Recorrido general del proyecto con datos sintéticos. La aplicación Android también está disponible para descargar en la sección [APK para Android](pretriage-frontend-mobile/README.md#apk-para-android).
+
 ## El problema que aborda
 
 En una guardia, la admisión y la clasificación inicial suelen comenzar cuando el paciente ya está físicamente en el establecimiento, sin información previa ni priorización. Esto genera demoras, saturación y un uso menos eficiente de los recursos disponibles.
@@ -40,7 +46,7 @@ El servicio central concentra las reglas de negocio: autenticación y permisos, 
 
 ## Contenido del repositorio
 
-Cada componente documenta su propio stack tecnológico, puesta en marcha, verificación y demo en su README.
+Cada componente documenta su propio stack tecnológico, puesta en marcha y verificación en su README.
 
 | Carpeta | Qué contiene | Documentación |
 | --- | --- | --- |
