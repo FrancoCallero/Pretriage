@@ -1,0 +1,18 @@
+# Raíz del repositorio: acá van solo reglas generales.
+# Cada subproyecto (pretriage_backend, pretriage_frontend_web y
+# pretriage-frontend-mobile) ya tiene su propio .gitignore con sus reglas.
+
+# Archivos del sistema operativo y editores
+.DS_Store
+Thumbs.db
+Desktop.ini
+.idea/
+.vscode/
+
+# Configuración local de Obsidian en la documentación del proyecto
+docs/.obsidian/
+
+# Variables de entorno locales (los .env.example sí se versionan)
+.env
+.env.*
+!.env.example
