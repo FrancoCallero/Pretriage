@@ -4,6 +4,26 @@ Servicio central de Pretriage. Expone la API que consumen la aplicación web y l
 
 Forma parte del repositorio [Pretriage](../README.md).
 
+## Índice
+
+- [Funcionalidades principales](#funcionalidades-principales)
+  - [Autenticación, cuentas y personal](#autenticación-cuentas-y-personal)
+  - [Recepción y flujo del paciente](#recepción-y-flujo-del-paciente)
+  - [Triage asistido por inteligencia artificial](#triage-asistido-por-inteligencia-artificial)
+  - [Colas, tiempos estimados y atención médica](#colas-tiempos-estimados-y-atención-médica)
+  - [Administración y datos clínicos](#administración-y-datos-clínicos)
+- [Tecnologías utilizadas](#tecnologías-utilizadas)
+- [Arquitectura](#arquitectura)
+  - [Organización del código](#organización-del-código)
+  - [Flujo principal](#flujo-principal)
+- [Puesta en marcha](#puesta-en-marcha)
+  - [Requisitos](#requisitos)
+  - [Configuración](#configuración)
+  - [Ejecución local](#ejecución-local)
+- [Pruebas y verificación](#pruebas-y-verificación)
+- [Documentación técnica](#documentación-técnica)
+- [Estado y alcance](#estado-y-alcance)
+
 ## Funcionalidades principales
 
 ### Autenticación, cuentas y personal

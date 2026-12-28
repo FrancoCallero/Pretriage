@@ -4,6 +4,24 @@ Aplicación móvil del paciente de Pretriage. Permite registrarse, informar sín
 
 Está desarrollada con Kotlin Multiplatform y Compose Multiplatform para Android e iOS. Forma parte del repositorio [Pretriage](../README.md).
 
+## Índice
+
+- [APK para Android](#apk-para-android)
+- [Funcionalidades principales](#funcionalidades-principales)
+  - [Cuenta y perfil](#cuenta-y-perfil)
+  - [Búsqueda de atención](#búsqueda-de-atención)
+  - [Consulta activa y seguimiento](#consulta-activa-y-seguimiento)
+  - [Chat de texto y voz](#chat-de-texto-y-voz)
+- [Tecnologías utilizadas](#tecnologías-utilizadas)
+- [Arquitectura y organización del código](#arquitectura-y-organización-del-código)
+- [Puesta en marcha](#puesta-en-marcha)
+  - [Requisitos](#requisitos)
+  - [Configuración](#configuración)
+  - [Compilar y ejecutar en Android](#compilar-y-ejecutar-en-android)
+  - [Compilar y ejecutar en iOS](#compilar-y-ejecutar-en-ios)
+- [Pruebas y verificación](#pruebas-y-verificación)
+- [Estado y alcance](#estado-y-alcance)
+
 ## APK para Android
 
 [Descargar la aplicación Pretriage para Android (Google Drive)](https://drive.google.com/file/d/11XaANbcjqbgvu4sC6TbXOc0lhgaKBRLy/view?usp=sharing)

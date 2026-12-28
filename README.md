@@ -6,9 +6,9 @@ Pretriage es un sistema para ordenar el primer contacto de un paciente con la gu
 
 ## Demo
 
-[![Miniatura del video demostrativo de Pretriage](https://drive.google.com/thumbnail?id=1lhx3QORKnprJPJEjy5ToQq5hvuBPRfM8&sz=w1200)](https://drive.google.com/file/d/1lhx3QORKnprJPJEjy5ToQq5hvuBPRfM8/view?usp=sharing)
+[Ver video demostrativo general de Pretriage (Google Drive)](https://drive.google.com/file/d/1lhx3QORKnprJPJEjy5ToQq5hvuBPRfM8/view?usp=sharing)
 
-Hacé clic en la imagen para abrir el video demostrativo general en Google Drive. Recorrido general del proyecto con datos sintéticos. La aplicación Android también está disponible para descargar en la sección [APK para Android](pretriage-frontend-mobile/README.md#apk-para-android).
+Recorrido general del proyecto con datos sintéticos. La aplicación Android también está disponible para descargar en la sección [APK para Android](pretriage-frontend-mobile/README.md#apk-para-android).
 
 ## El problema que aborda
 

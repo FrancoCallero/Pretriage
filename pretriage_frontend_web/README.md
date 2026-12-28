@@ -4,6 +4,25 @@ Aplicación web para el personal hospitalario de Pretriage. Reúne en un mismo p
 
 Forma parte del repositorio [Pretriage](../README.md).
 
+## Índice
+
+- [Funcionalidades principales](#funcionalidades-principales)
+  - [Acceso y sesión](#acceso-y-sesión)
+  - [Recepción](#recepción)
+  - [Médico](#médico)
+  - [Administración hospitalaria](#administración-hospitalaria)
+- [Tecnologías utilizadas](#tecnologías-utilizadas)
+- [Arquitectura](#arquitectura)
+  - [Organización del código](#organización-del-código)
+- [Puesta en marcha](#puesta-en-marcha)
+  - [Requisitos](#requisitos)
+  - [Configuración](#configuración)
+  - [Ejecución local](#ejecución-local)
+  - [Scripts disponibles](#scripts-disponibles)
+- [Pruebas y verificación](#pruebas-y-verificación)
+- [Documentación técnica](#documentación-técnica)
+- [Estado y alcance](#estado-y-alcance)
+
 ## Funcionalidades principales
 
 ### Acceso y sesión
