@@ -28,7 +28,7 @@ Forma parte del repositorio [Pretriage](../README.md).
 ### Acceso y sesión
 
 - Inicio de sesión del personal hospitalario, recuperación de contraseña y aceptación de invitaciones mediante un enlace de un solo uso.
-- Selección de espacio de trabajo cuando una persona pertenece a más de un hospital o tiene más de un rol.
+- Selección de espacio de trabajo cuando la persona tiene membresías activas en más de un hospital; con un único hospital activo se ingresa directamente. Si tiene más de un rol dentro de un hospital, puede moverse entre los módulos habilitados (recepción, atención médica y administración).
 - Sesión renovada automáticamente del lado del servidor, perfil editable y cambio de contraseña.
 
 ### Recepción
@@ -142,6 +142,7 @@ La aplicación queda disponible en `http://localhost:3000`.
 | `npm run typecheck` | Verifica los tipos con TypeScript. |
 | `npm run test:contracts` | Ejecuta las pruebas de contrato. |
 | `npm run contracts:generate` | Regenera los tipos a partir de `contracts/pretriage-openapi.json`. |
+| `npm run georef:update` | Actualiza el catálogo de provincias y localidades argentinas (`lib/geo/argentina-locations.json`) desde la API Georef. |
 
 ## Pruebas y verificación
 

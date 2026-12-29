@@ -43,7 +43,7 @@ Forma parte del repositorio [Pretriage](../README.md).
 ### Triage asistido por inteligencia artificial
 
 - Entrevista por texto y conversación por voz con Gemini para relevar síntomas y generar una preclasificación estructurada.
-- La prioridad se asigna con el motor de reglas del sistema; la IA asiste la entrevista y no reemplaza la evaluación médica.
+- La preclasificación (incluido el nivel de prioridad de 1 a 5) la propone Gemini a partir de la entrevista; el backend valida coherencia y señales de alarma, aplica reglas de canonicalización y, en recepción, cuenta con una clasificación determinística de respaldo si la IA no está disponible. La IA no reemplaza la evaluación médica.
 - Cierre de entrevista controlado por el servidor, reintentos ante fallos transitorios y recuperación automática de turnos para evitar mensajes duplicados o esperas bloqueadas.
 - Clasificación determinística de respaldo en recepción cuando el proveedor de IA no está disponible.
 
@@ -67,7 +67,7 @@ Forma parte del repositorio [Pretriage](../README.md).
 | --- | --- |
 | Lenguaje | Java 21 |
 | Framework principal | Spring Boot 4.0.6 (Spring Web MVC, Validation, Actuator) |
-| Persistencia | Spring Data JPA / Hibernate y PostgreSQL 18 |
+| Persistencia | Spring Data JPA / Hibernate y PostgreSQL (18 en `compose.aws.yaml`; `postgres:latest` en `compose.yaml` local) |
 | Seguridad | Spring Security con OAuth2 Resource Server y Auth0 (JWT, roles, API Machine-to-Machine) |
 | Inteligencia artificial | Gemini API REST (`gemini-3.8-flash` por defecto) y Gemini Live (`gemini-3.8-live` por defecto), configurables por variables de entorno |
 | Tiempo real | Server-Sent Events (SSE) y Spring WebSocket |
@@ -81,7 +81,7 @@ Forma parte del repositorio [Pretriage](../README.md).
 
 ## Arquitectura
 
-El backend es un monolito modular organizado en capas. Los controladores exponen la API REST; los servicios concentran las reglas de dominio; los repositorios JPA acceden a PostgreSQL y los adaptadores encapsulan las integraciones externas.
+El backend es un monolito modular organizado en capas. Los controladores exponen la API REST; los servicios concentran las reglas de dominio; los repositorios JPA acceden a PostgreSQL; las integraciones externas se encapsulan en servicios de integración y en los adaptadores de correo.
 
 ```mermaid
 flowchart LR
@@ -89,8 +89,8 @@ flowchart LR
     API --> SERVICIOS["Servicios de dominio"]
     SERVICIOS --> REPOS["Repositorios JPA"]
     REPOS --> DB[("PostgreSQL")]
-    SERVICIOS --> ADAPT["Adaptadores de integración"]
-    ADAPT --> EXT["Auth0 · Gemini · Google Maps · S3 · SMTP"]
+    SERVICIOS --> INTEGRACIONES["Servicios y adaptadores de integración"]
+    INTEGRACIONES --> EXT["Auth0 · Gemini · Google Places/Routes · S3 · SMTP"]
 ```
 
 ### Organización del código
@@ -101,11 +101,13 @@ src/main/java/com/pretriage/backend/
 ├── services/        reglas de negocio y casos de uso
 ├── repositories/    acceso a datos con Spring Data JPA
 ├── model/           entidades y estados del dominio
-├── adapters/        integraciones con Auth0, Gemini, Google Maps, S3 y correo
+├── adapters/        adaptadores de correo (SMTP y adaptador local para desarrollo)
 ├── config/          seguridad, propiedades y configuración de la aplicación
 ├── exceptions/      errores de dominio y manejo HTTP
 └── mappers/         conversión entre entidades y DTO
 ```
+
+Auth0, Gemini, Google Places/Routes y S3 se implementan en `services/` (`AuthService`, `GeminiJsonClient`, `GooglePlacesService` y `GestionDeArchivosService`, entre otros).
 
 ### Flujo principal
 
@@ -123,7 +125,7 @@ src/main/java/com/pretriage/backend/
 - Docker Desktop para ejecutar PostgreSQL mediante `compose.yaml`.
 - Una aplicación de Auth0 configurada para el entorno de desarrollo.
 - Una clave de Gemini API para las funciones de texto y voz.
-- Una clave de Google Maps Platform para geocodificación y cálculo de rutas.
+- Una clave de Google Maps Platform para la búsqueda de hospitales cercanos (Places API New) y el cálculo de rutas y tiempos de viaje (Routes API).
 - Python 3 y Docker Desktop adicionalmente para ejecutar la suite completa de pruebas aisladas.
 
 ### Configuración
@@ -141,7 +143,7 @@ Spring Boot importa automáticamente el archivo `.env` ubicado en la raíz de es
 
 Otras integraciones son opcionales:
 
-- **AWS S3:** se habilita con `PRETRIAGE_STORAGE_S3_ENABLED=true` y las credenciales o el rol de AWS correspondientes. Sin S3, los flujos de recepción, triage, cola y atención funcionan normalmente, pero la descarga de archivos clínicos devuelve un error explícito.
+- **AWS S3:** se habilita con `PRETRIAGE_STORAGE_S3_ENABLED=true` y las credenciales o el rol de AWS correspondientes. Sin S3, los flujos de recepción, triage, cola y atención funcionan normalmente, pero las operaciones de carga, descarga y eliminación de estudios clínicos devuelven un error explícito.
 - **Correo SMTP:** las invitaciones y la recuperación de contraseña usan un adaptador local por defecto. Para enviar correos reales se configura el modo SMTP y las variables `SMTP_*` documentadas en la guía de desarrollo local.
 
 Por defecto, Hibernate usa `create-drop` y elimina el esquema al cerrar la aplicación. Para conservar los datos locales entre reinicios, definir `JPA_DDL_AUTO=update` en `.env` antes del primer arranque.

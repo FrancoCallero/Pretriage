@@ -67,11 +67,11 @@ El enlace corresponde a una compilación de la aplicación para Android. Para ve
 | Navegación | Voyager 2.2.21-1.10.3 |
 | Red | Ktor Client 3.5 (motor OkHttp en Android y Darwin en iOS) con Content Negotiation, Auth, SSE y WebSockets |
 | Serialización | kotlinx.serialization JSON 1.11.0 y kotlinx-datetime 0.8.0 |
-| Mapas y ubicación | MapLibre Android SDK 13.3.1 y Google Play Services Location 21.4.0 |
+| Mapas y ubicación | MapLibre Android SDK 13.3.1, Google Play Services Location 21.4.0 y servicios externos de mapas y geocodificación (OpenFreeMap, Photon, Nominatim y Geocoder de Android) |
 | Archivos | CMP File Picker 1.1.7 |
 | Autenticación | Inicio de sesión contra el backend de Pretriage, que gestiona la identidad con Auth0; tokens de acceso y renovación almacenados en el dispositivo |
 | Build | Android Gradle Plugin 8.11.2, Gradle 8.14.5 y catálogo de versiones centralizado |
-| Pruebas | `kotlin.test` y JUnit |
+| Pruebas | `kotlin.test` (JUnit 4.13.2 disponible en el catálogo de versiones) |
 
 ## Arquitectura y organización del código
 
@@ -99,7 +99,7 @@ pretriage-frontend-mobile/
 ```
 
 - La URL del backend y la configuración de desarrollo se generan durante la compilación a partir de Gradle y `local.properties`. Los archivos generados bajo `build/` no se editan manualmente.
-- Las pantallas consumen repositorios que encapsulan las llamadas HTTP, SSE y WebSocket al backend de Pretriage.
+- Las pantallas consumen repositorios que encapsulan las llamadas HTTP, SSE y WebSocket al backend de Pretriage. Para mapas y ubicación, la app consulta directamente servicios externos: teselas y estilo de OpenFreeMap, autocompletado de direcciones con Photon, geocodificación con Nominatim (`GeocodingRepository`, `commonMain`) y el `Geocoder` nativo de Android; el acceso a indicaciones abre un enlace externo de Google Maps. Estas consultas no pasan por el backend.
 - La conversación de voz y el chat de texto comparten el mismo estado y reglas de reconciliación para conservar el historial y evitar mensajes duplicados.
 
 ## Puesta en marcha
@@ -109,6 +109,7 @@ pretriage-frontend-mobile/
 - Android Studio con el SDK de Android requerido por el proyecto.
 - Un emulador Android o un dispositivo físico.
 - Backend de Pretriage en ejecución y accesible desde el emulador o dispositivo.
+- Conexión a internet: además del acceso al backend, la app consulta OpenFreeMap, Photon y Nominatim para mapas y geocodificación.
 - Para iOS: macOS y Xcode.
 
 ### Configuración
@@ -122,6 +123,8 @@ Copiar `local.properties.example` a `local.properties` si el archivo no existe. 
 | `MAPS_API_KEY` | Clave necesaria para el mapa. |
 | `AUTH0_CLIENT_ID` | Identificador de cliente requerido por la configuración de compilación. |
 | `DEV_TOKEN` | Opcional. Debe quedar vacío para el inicio de sesión normal. |
+
+`DEV_TOKEN` se lee de `local.properties`. Opcionalmente, `DEV_REFRESH_TOKEN` se puede pasar como propiedad de Gradle (`-PDEV_REFRESH_TOKEN=...`) para la generación de tokens de desarrollo.
 
 Para un teléfono físico, `BACKEND_BASE_URL` debe apuntar a la IP local del equipo que ejecuta el backend, con ambos dispositivos en la misma red. Para el simulador iOS se usa `http://localhost:8080`. La URL debe comenzar con `http://` o `https://` y no incluir credenciales, parámetros de consulta ni fragmento.
 

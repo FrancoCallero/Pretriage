@@ -36,13 +36,14 @@ flowchart LR
 
     M --> C[Servicio central de Pretriage]
     W --> C
+    M --> EXT_M["Servicios externos de mapas<br/>OpenFreeMap · Photon · Nominatim · Geocoder"]
 
     C --> DB[(Base de datos)]
     C --> ST[(Almacenamiento de estudios)]
-    C <--> EXT[Servicios externos<br/>identidad, mapas e inteligencia artificial]
+    C <--> EXT["Servicios externos<br/>Auth0 · Gemini · Google Places/Routes · SMTP"]
 ```
 
-El servicio central concentra las reglas de negocio: autenticación y permisos, preclasificación asistida por inteligencia artificial, administración de hospitales, colas, estimación de tiempos y seguimiento de la atención médica. Las aplicaciones web y móvil solo consumen sus interfaces; la persistencia, el almacenamiento de estudios y la integración con servicios externos quedan del lado del servidor.
+El servicio central concentra las reglas de negocio: autenticación y permisos, preclasificación asistida por inteligencia artificial, administración de hospitales, colas, estimación de tiempos y seguimiento de la atención médica. La aplicación web consume únicamente las interfaces de este servicio. La aplicación móvil también consume la API de Pretriage, pero para mapas y ubicación consulta directamente servicios externos (OpenFreeMap, Photon, Nominatim y el Geocoder de Android) y abre un enlace externo de Google Maps para indicaciones. La persistencia, el almacenamiento de estudios y las integraciones de identidad, inteligencia artificial, Google Places/Routes, S3 y correo quedan del lado del servidor.
 
 ## Contenido del repositorio
 
