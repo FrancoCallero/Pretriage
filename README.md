@@ -56,6 +56,19 @@ Cada componente documenta su propio stack tecnológico, puesta en marcha y verif
 | [`pretriage-frontend-mobile/`](pretriage-frontend-mobile/) | Aplicación móvil del paciente. | [README del frontend mobile](pretriage-frontend-mobile/README.md) |
 | [`docs/`](docs/) | Documentación académica y técnica del proyecto. | [Carpeta Final - Pretriage (PDF)](docs/Carpeta-Final-Pretriage.pdf) |
 
+## Aportes por integrante
+
+### Franco Callero - Desarrollador Backend
+
+- **Autenticación y seguridad:** implementación de Auth0 con Spring Security, registro de usuarios, JWT en endpoints, refresh token, restablecimiento de contraseña por token vía email y definición de nueva contraseña.
+- **Cola dinámica y tiempo real:** primera implementación de la cola dinámica con estimación de tiempo de atención, notificaciones en tiempo real mediante SSE con heartbeat y múltiples conexiones, aviso al paciente cuando el médico lo llama a sala y cronjob para pacientes en espera.
+- **Selección de hospital y mapas:** integración con Google Maps / Routes para estimar tiempo de arribo según transporte, mostrar líneas de colectivos, y filtrar/ordenar hospitales por menor tiempo estimado y por valoración.
+- **Estudios clínicos:** subida, consulta, descarga y eliminación de estudios clínicos con almacenamiento en AWS S3.
+- **Administración hospitalaria:** gestión completa de sectores y salas, métricas operativas del hospital, obras sociales y credenciales con validación.
+- **Flujo médico:** listado de pacientes disponibles y atendidos, selección de paciente, estado en espera, filtro por DNI y consulta de últimos estudios clínicos.
+- **Frontend mobile (colaboración):** implementación del countdown de espera, cancelación de selección de hospital, flujo de olvido de contraseña, filtro de hospitales cercanos, chatbot sin selección previa de hospital, edición de perfil y credenciales, e integración de SonarQube.
+- **Frontend web (colaboración):** pantalla de definición de nueva contraseña, visualización de métricas hospitalarias y prioridad para el médico, y mejoras de seguridad y sesión.
+
 ## Documentación del proyecto
 
 La [Carpeta Final - Pretriage (PDF)](docs/Carpeta-Final-Pretriage.pdf) reúne el trabajo realizado durante todo el proyecto:
